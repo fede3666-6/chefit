@@ -3,133 +3,596 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Chefit — Cook Smarter</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<title>Chefit — Cociná más inteligente</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-:root{--dark:#26215C;--accent:#7F77DD;--mid:#AFA9EC;--light:#EEEDFE;--bg:#F7F6FF;--green:#1D9E75;--green-light:#E1F5EE;--green-dark:#085041;--text:#1a1a2e;--muted:#6B6B8A;--white:#fff;--admin:#1e1e2e;}
+:root{
+  --dark:#1C1033;--dark2:#241540;--dark3:#2E1D52;
+  --accent:#7C6FE0;--accent2:#A89BF0;--accent3:#D4CFFF;
+  --green:#22C97A;--green-bg:#0D2E1E;--green-light:#C8F5DF;
+  --amber:#F5A623;--amber-bg:#2E1E0A;
+  --red:#F5564A;--red-bg:#2E0F0D;
+  --bg:#F5F3FF;--bg2:#EDE9FF;--white:#FEFEFE;
+  --text:#1C1033;--muted:#7B6FA8;--border:#DDD8F5;
+  --card:#FFFFFF;
+  --r:14px;--r2:10px;
+}
+html{scroll-behavior:smooth;}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
-.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
-.header{background:var(--dark);padding:20px 20px 18px;}
-.header-logo{display:flex;align-items:center;gap:10px;}
-.logo-chef{font-size:22px;font-weight:700;color:#EEEDFE;}
-.logo-it{font-size:22px;font-weight:300;color:var(--mid);}
-.header-sub{font-size:11px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-top:2px;padding-left:46px;}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1000;transition:opacity .6s .2s,visibility .6s .2s;}
+#splash.hidden{opacity:0;visibility:hidden;}
+.splash-logo{font-family:'Playfair Display',serif;font-size:56px;font-weight:900;color:#fff;letter-spacing:-2px;animation:splashPop .8s cubic-bezier(.34,1.56,.64,1) both;}
+.splash-logo span{color:var(--accent2);}
+.splash-tag{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent3);letter-spacing:4px;text-transform:uppercase;margin-top:8px;animation:fadeUp .6s .4s both;}
+.splash-dots{display:flex;gap:8px;margin-top:32px;animation:fadeUp .6s .6s both;}
+.splash-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:dotPulse 1.2s ease-in-out infinite;}
+.splash-dot:nth-child(2){animation-delay:.2s;}
+.splash-dot:nth-child(3){animation-delay:.4s;}
+@keyframes splashPop{from{opacity:0;transform:scale(.7);}to{opacity:1;transform:scale(1);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+@keyframes dotPulse{0%,100%{opacity:.3;transform:scale(.8);}50%{opacity:1;transform:scale(1.2);}}
+
+/* APP */
+.app{max-width:440px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;position:relative;}
+
+/* HEADER */
+.header{background:var(--dark);padding:18px 20px 16px;position:sticky;top:0;z-index:10;box-shadow:0 4px 24px rgba(28,16,51,.18);}
+.header-top{display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:34px;height:34px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.logo-text{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;letter-spacing:-0.5px;}
+.logo-text span{color:var(--accent2);}
+.header-sub{font-family:'DM Mono',monospace;font-size:9px;color:var(--accent3);letter-spacing:3px;text-transform:uppercase;margin-top:2px;padding-left:44px;}
+.header-badge{background:rgba(34,201,122,.12);border:1px solid rgba(34,201,122,.3);border-radius:20px;padding:4px 10px;font-size:11px;color:var(--green);font-weight:500;display:flex;align-items:center;gap:5px;}
+.header-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;}
+
+/* CONTENT */
 .content{flex:1;padding:20px;}
-.steps{display:flex;gap:6px;margin-bottom:20px;}
-.step{flex:1;height:3px;border-radius:2px;background:var(--light);}
-.step.active{background:var(--accent);}
-.step.done{background:var(--green);}
-.section-label{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;min-height:36px;}
-.tag{display:inline-flex;align-items:center;gap:5px;background:var(--light);color:var(--dark);font-size:13px;font-weight:500;padding:6px 12px;border-radius:20px;animation:popIn .15s ease;}
-@keyframes popIn{from{transform:scale(0.8);opacity:0;}to{transform:scale(1);opacity:1;}}
-.tag-x{background:none;border:none;cursor:pointer;color:var(--mid);font-size:14px;padding:0;}
+
+/* STEP PROGRESS */
+.progress{display:flex;gap:5px;margin-bottom:20px;}
+.prog-step{flex:1;height:3px;border-radius:2px;background:var(--border);transition:background .3s;}
+.prog-step.done{background:var(--green);}
+.prog-step.active{background:var(--accent);}
+
+/* SECTION LABEL */
+.sec-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;}
+
+/* CATEGORY PILLS */
+.categories{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none;}
+.categories::-webkit-scrollbar{display:none;}
+.cat-pill{flex-shrink:0;padding:7px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--white);font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.cat-pill.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.cat-pill:hover:not(.active){border-color:var(--accent);color:var(--accent);}
+
+/* INGREDIENT TAGS */
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;min-height:40px;align-content:flex-start;}
+.tag{display:inline-flex;align-items:center;gap:5px;background:var(--accent3);color:var(--dark);font-size:13px;font-weight:500;padding:6px 12px;border-radius:20px;animation:tagPop .2s cubic-bezier(.34,1.56,.64,1);}
+@keyframes tagPop{from{opacity:0;transform:scale(.7);}to{opacity:1;transform:scale(1);}}
+.tag-x{background:none;border:none;cursor:pointer;color:var(--accent);font-size:16px;line-height:1;padding:0;display:flex;align-items:center;font-weight:700;transition:color .2s;}
+.tag-x:hover{color:var(--dark);}
+.empty-tags{font-size:13px;color:var(--muted);font-style:italic;padding:8px 0;}
+
+/* INPUT */
 .input-row{display:flex;gap:8px;}
-.ing-input{flex:1;padding:11px 14px;border-radius:12px;border:1.5px solid var(--light);background:var(--white);font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;transition:border-color .2s;}
-.ing-input:focus{border-color:var(--accent);}
-.add-btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:11px 18px;font-size:18px;cursor:pointer;}
-.add-btn:hover{background:var(--dark);}
-.search-btn{width:100%;background:var(--dark);color:#EEEDFE;border:none;border-radius:14px;padding:15px;font-size:15px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s;}
-.search-btn:hover:not(:disabled){background:var(--accent);}
-.search-btn:disabled{opacity:.5;cursor:not-allowed;}
-.results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
-.results-title{font-size:16px;font-weight:700;color:var(--dark);}
-.back-btn{font-size:13px;color:var(--accent);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
-.recipe-list{display:flex;flex-direction:column;gap:10px;}
-.recipe-card{background:var(--white);border:1.5px solid var(--light);border-radius:14px;padding:14px;cursor:pointer;transition:border-color .2s,transform .15s;}
-.recipe-card:hover{border-color:var(--accent);transform:translateY(-1px);}
-.recipe-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
-.recipe-name{font-size:14px;font-weight:700;color:var(--dark);line-height:1.3;}
-.match-badge{font-size:11px;padding:3px 9px;border-radius:20px;flex-shrink:0;font-weight:500;}
-.match-full{background:var(--green-light);color:var(--green-dark);}
-.match-high{background:#EEEDFE;color:#534AB7;}
-.match-mid{background:#FAEEDA;color:#854F0B;}
-.recipe-meta{display:flex;gap:12px;margin-top:6px;}
-.meta-item{font-size:12px;color:var(--muted);}
-.recipe-desc{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5;}
-.detail-name{font-size:20px;font-weight:700;color:var(--dark);line-height:1.3;margin-bottom:6px;}
-.detail-badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;background:var(--light);color:#534AB7;margin-bottom:14px;}
-.detail-desc{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:18px;}
-.nutr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px;}
-.nutr-card{background:var(--white);border:1.5px solid var(--light);border-radius:12px;padding:10px 8px;text-align:center;}
-.nutr-val{font-size:18px;font-weight:700;color:var(--dark);}
+.ing-input{flex:1;padding:12px 16px;border-radius:12px;border:1.5px solid var(--border);background:var(--white);font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s;box-shadow:0 2px 8px rgba(124,111,224,.06);}
+.ing-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,111,224,.12);}
+.ing-input::placeholder{color:var(--muted);}
+.add-btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px 16px;font-size:20px;cursor:pointer;transition:background .2s,transform .1s;box-shadow:0 4px 12px rgba(124,111,224,.3);}
+.add-btn:hover{background:var(--dark3);}
+.add-btn:active{transform:scale(.95);}
+
+/* SEARCH BTN */
+.search-btn{width:100%;background:var(--dark);color:#fff;border:none;border-radius:14px;padding:16px;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;margin-top:16px;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 20px rgba(28,16,51,.2);}
+.search-btn:hover:not(:disabled){background:var(--accent);box-shadow:0 6px 20px rgba(124,111,224,.35);}
+.search-btn:disabled{opacity:.45;cursor:not-allowed;}
+.search-btn:active:not(:disabled){transform:scale(.98);}
+
+/* SUGGESTIONS */
+.suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.sugg{font-size:12px;padding:4px 10px;border-radius:20px;background:var(--bg2);color:var(--muted);cursor:pointer;border:1px solid var(--border);transition:all .2s;}
+.sugg:hover{background:var(--accent3);color:var(--dark);border-color:var(--accent2);}
+
+/* LOADING */
+.loading{text-align:center;padding:50px 20px;}
+.loading-icon{font-size:40px;animation:cookSpin 1s linear infinite;display:block;margin:0 auto 16px;}
+@keyframes cookSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.loading-text{font-size:14px;color:var(--muted);font-weight:500;}
+.loading-sub{font-size:12px;color:var(--muted);margin-top:4px;opacity:.7;}
+
+/* RESULTS */
+.results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.results-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--dark);}
+.back-link{font-size:13px;color:var(--accent);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:4px;font-weight:500;}
+.results-sub{font-size:12px;color:var(--muted);margin-bottom:16px;}
+.recipe-list{display:flex;flex-direction:column;gap:12px;}
+
+/* RECIPE CARD */
+.recipe-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:16px;cursor:pointer;transition:all .2s;box-shadow:0 2px 10px rgba(28,16,51,.06);}
+.recipe-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,111,224,.15);}
+.rc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.rc-emoji{font-size:28px;flex-shrink:0;}
+.rc-info{flex:1;}
+.rc-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--dark);line-height:1.3;margin-bottom:3px;}
+.rc-cat{font-size:11px;color:var(--muted);font-weight:500;}
+.rc-match{flex-shrink:0;}
+.match-badge{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:600;}
+.m100{background:var(--green-light);color:#0A5C35;}
+.m80{background:var(--accent3);color:var(--dark3);}
+.m60{background:#FFF0D4;color:#7A4A00;}
+.rc-meta{display:flex;gap:12px;flex-wrap:wrap;}
+.meta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;}
+.rc-desc{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6;}
+.rc-nutrients{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.nutr-chip{font-size:10px;padding:3px 8px;border-radius:8px;background:var(--bg2);color:var(--muted);font-weight:500;}
+.nutr-chip.prot{background:#EAF5FF;color:#1A5E8A;}
+.nutr-chip.carb{background:#FFF8E5;color:#7A4A00;}
+.nutr-chip.fat{background:#F5F0FF;color:#4A2A8A;}
+
+/* NO RESULTS */
+.no-results{text-align:center;padding:40px 20px;}
+.no-results-icon{font-size:40px;display:block;margin:0 auto 12px;}
+.no-results-title{font-size:15px;font-weight:600;color:var(--dark);margin-bottom:6px;}
+.no-results-sub{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* DETAIL */
+.detail-back{font-size:13px;color:var(--accent);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:4px;font-weight:500;margin-bottom:14px;}
+.detail-emoji{font-size:52px;text-align:center;display:block;margin:0 auto 12px;}
+.detail-name{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--dark);line-height:1.2;margin-bottom:6px;text-align:center;}
+.detail-badge{display:inline-block;font-size:11px;padding:4px 12px;border-radius:20px;background:var(--accent3);color:var(--dark3);margin-bottom:16px;font-weight:600;}
+.detail-desc{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:20px;text-align:center;}
+.nutr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px;}
+.nutr-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r2);padding:10px 8px;text-align:center;box-shadow:0 2px 6px rgba(28,16,51,.05);}
+.nutr-val{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--dark);}
 .nutr-label{font-size:10px;color:var(--muted);margin-top:2px;}
-.ingr-benefit{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--light);}
+.section-head{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:18px 0 10px;display:flex;align-items:center;gap:8px;}
+.section-head::after{content:'';flex:1;height:1px;background:var(--border);}
+.ingr-benefit{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);}
 .ingr-benefit:last-child{border-bottom:none;}
-.ingr-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:5px;flex-shrink:0;}
-.ingr-name-b{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:2px;}
+.ingr-emoji{font-size:22px;flex-shrink:0;}
+.ingr-name{font-size:13px;font-weight:600;color:var(--dark);margin-bottom:2px;}
 .ingr-text{font-size:12px;color:var(--muted);line-height:1.5;}
-.steps-list{list-style:none;counter-reset:steps;}
-.steps-list li{counter-increment:steps;display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--light);font-size:13px;color:var(--text);line-height:1.5;}
-.steps-list li:last-child{border-bottom:none;}
-.steps-list li::before{content:counter(steps);background:var(--accent);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;}
-.empty-tags{font-size:13px;color:var(--mid);font-style:italic;padding:8px 0;}
-.free-badge{font-size:11px;background:var(--green-light);color:var(--green-dark);padding:6px 12px;border-radius:8px;margin-bottom:14px;display:inline-block;}
-.no-results{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;line-height:1.7;}
-.admin-wrap{max-width:680px;margin:0 auto;min-height:100vh;background:var(--admin);color:#e2e2f0;}
-.admin-header{background:#13131f;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2e2e45;}
-.admin-title{font-size:16px;font-weight:700;color:#e2e2f0;display:flex;align-items:center;gap:8px;}
-.admin-badge{font-size:10px;background:#7F77DD22;color:#AFA9EC;padding:3px 8px;border-radius:6px;border:1px solid #7F77DD44;}
-.admin-logout{font-size:12px;color:#6B6B8A;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
-.admin-logout:hover{color:#e2e2f0;}
+.ingr-tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:8px;margin-top:4px;font-weight:500;}
+.steps-list{list-style:none;counter-reset:steps;display:flex;flex-direction:column;gap:10px;}
+.steps-list li{counter-increment:steps;display:flex;gap:12px;font-size:13px;color:var(--text);line-height:1.6;}
+.steps-list li::before{content:counter(steps);background:var(--accent);color:#fff;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;box-shadow:0 3px 8px rgba(124,111,224,.3);}
+
+/* TIPS */
+.tip-card{background:linear-gradient(135deg,var(--dark),var(--dark3));border-radius:var(--r);padding:16px;margin-top:16px;display:flex;gap:12px;align-items:flex-start;}
+.tip-icon{font-size:24px;flex-shrink:0;}
+.tip-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:4px;}
+.tip-text{font-size:12px;color:var(--accent3);line-height:1.5;}
+
+/* ADMIN */
+.admin-wrap{background:var(--dark);min-height:100vh;color:#E2E8F0;font-family:'DM Sans',sans-serif;}
+.admin-header{background:#0D0F14;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1E2330;}
+.admin-title{font-size:15px;font-weight:600;color:#E2E8F0;display:flex;align-items:center;gap:10px;}
+.admin-badge{font-size:10px;background:rgba(124,111,224,.15);color:var(--accent2);padding:3px 8px;border-radius:6px;border:1px solid rgba(124,111,224,.3);}
+.admin-logout{font-size:12px;color:#64748B;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
 .admin-body{padding:24px;}
 .admin-section{margin-bottom:28px;}
-.admin-label{font-size:11px;font-weight:500;color:#6B6B8A;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
-.admin-input{width:100%;padding:10px 12px;border-radius:9px;border:1px solid #2e2e45;background:#13131f;font-size:13px;font-family:'DM Sans',sans-serif;color:#e2e2f0;outline:none;margin-bottom:8px;}
-.admin-input:focus{border-color:#7F77DD;}
-.admin-textarea{width:100%;padding:10px 12px;border-radius:9px;border:1px solid #2e2e45;background:#13131f;font-size:13px;font-family:'DM Sans',sans-serif;color:#e2e2f0;outline:none;resize:vertical;min-height:80px;margin-bottom:8px;}
-.admin-textarea:focus{border-color:#7F77DD;}
+.admin-label{font-family:'DM Mono',monospace;font-size:10px;color:#64748B;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;}
+.admin-hint{font-size:11px;color:#64748B;margin-bottom:10px;line-height:1.5;}
+.admin-input{width:100%;padding:10px 12px;border-radius:9px;border:1px solid #1E2330;background:#0D0F14;font-size:13px;font-family:'DM Sans',sans-serif;color:#E2E8F0;outline:none;margin-bottom:8px;}
+.admin-input:focus{border-color:var(--accent);}
+.admin-textarea{width:100%;padding:10px 12px;border-radius:9px;border:1px solid #1E2330;background:#0D0F14;font-size:13px;font-family:'DM Sans',sans-serif;color:#E2E8F0;outline:none;resize:vertical;min-height:80px;margin-bottom:8px;}
+.admin-textarea:focus{border-color:var(--accent);}
 .admin-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.admin-btn{background:#7F77DD;color:#fff;border:none;border-radius:10px;padding:12px 20px;font-size:14px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;width:100%;transition:background .2s;}
-.admin-btn:hover{background:#534AB7;}
-.admin-btn.danger{background:#E24B4A22;color:#F09595;border:1px solid #E24B4A44;}
-.admin-btn.danger:hover{background:#E24B4A44;}
-.recipe-row-admin{background:#13131f;border:1px solid #2e2e45;border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
-.recipe-row-admin-name{font-size:13px;font-weight:500;color:#e2e2f0;}
-.recipe-row-admin-meta{font-size:11px;color:#6B6B8A;margin-top:2px;}
-.recipe-row-admin-actions{display:flex;gap:6px;flex-shrink:0;}
-.icon-btn{background:none;border:1px solid #2e2e45;border-radius:7px;padding:5px 8px;cursor:pointer;font-size:12px;color:#6B6B8A;transition:all .2s;}
-.icon-btn:hover{border-color:#7F77DD;color:#AFA9EC;}
-.icon-btn.del:hover{border-color:#E24B4A;color:#F09595;}
-.success-msg{background:#1D9E7522;border:1px solid #1D9E7544;color:#9FE1CB;padding:10px 14px;border-radius:9px;font-size:13px;margin-bottom:12px;}
-.hint{font-size:11px;color:#6B6B8A;margin-bottom:8px;line-height:1.5;}
-.login-wrap{max-width:340px;margin:80px auto;padding:32px;background:var(--white);border-radius:20px;border:1.5px solid var(--light);}
-.login-title{font-size:20px;font-weight:700;color:var(--dark);margin-bottom:6px;}
+.admin-btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 20px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;width:100%;transition:background .2s;}
+.admin-btn:hover{background:#5E52C0;}
+.admin-btn.danger{background:rgba(239,68,68,.1);color:#F09595;border:1px solid rgba(239,68,68,.3);}
+.admin-btn.danger:hover{background:rgba(239,68,68,.2);}
+.admin-btn.secondary{background:#1E2330;color:#94A3B8;border:1px solid #2E3A50;}
+.recipe-admin-row{background:#0D0F14;border:1px solid #1E2330;border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.recipe-admin-name{font-size:13px;font-weight:500;color:#E2E8F0;}
+.recipe-admin-meta{font-size:11px;color:#64748B;margin-top:2px;}
+.admin-icon-btn{background:none;border:1px solid #1E2330;border-radius:7px;padding:5px 8px;cursor:pointer;font-size:13px;color:#64748B;transition:all .2s;}
+.admin-icon-btn:hover{border-color:var(--accent);color:var(--accent2);}
+.admin-icon-btn.del:hover{border-color:#EF4444;color:#F09595;}
+.success-msg{background:rgba(34,201,122,.1);border:1px solid rgba(34,201,122,.3);color:#9FE1CB;padding:10px 14px;border-radius:9px;font-size:13px;margin-bottom:12px;}
+
+.login-wrap{max-width:360px;margin:80px auto;padding:36px;background:var(--card);border-radius:20px;border:1.5px solid var(--border);box-shadow:0 8px 32px rgba(28,16,51,.1);}
+.login-logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--dark);margin-bottom:4px;}
+.login-logo span{color:var(--accent);}
 .login-sub{font-size:13px;color:var(--muted);margin-bottom:24px;}
-.login-input{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--light);background:var(--bg);font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;margin-bottom:12px;}
+.login-input{width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;margin-bottom:12px;}
 .login-input:focus{border-color:var(--accent);}
-.login-btn{width:100%;background:var(--dark);color:#EEEDFE;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;}
+.login-btn{width:100%;background:var(--dark);color:#fff;border:none;border-radius:12px;padding:14px;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background .2s;}
 .login-btn:hover{background:var(--accent);}
-.login-error{font-size:12px;color:#E24B4A;margin-top:8px;}
+.login-error{font-size:12px;color:var(--red);margin-top:8px;}
+
+/* FOOTER */
+.footer{padding:20px;text-align:center;border-top:1px solid var(--border);margin-top:10px;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--dark);}
+.footer-logo span{color:var(--accent);}
+.footer-sub{font-size:11px;color:var(--muted);margin-top:4px;}
 </style>
 </head>
 <body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">chef<span>it</span></div>
+  <div class="splash-tag">Cociná más inteligente</div>
+  <div class="splash-dots">
+    <div class="splash-dot"></div>
+    <div class="splash-dot"></div>
+    <div class="splash-dot"></div>
+  </div>
+</div>
+
 <div id="root"></div>
+
 <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <script type="text/babel">
 const { useState, useRef, useEffect } = React;
+
 const ADMIN_PASSWORD = "chefit2024";
-const STORAGE_KEY = "chefit_recipes";
+const STORAGE_KEY = "chefit_recipes_v2";
+
+const EMOJIS = {
+  "Carnes":"🍗","Pastas":"🍝","Ensaladas":"🥗","Sopas":"🍲","Desayunos":"🥞","Postres":"🍮","Vegetariano":"🥦","Pescados":"🐟"
+};
+
+const INGR_EMOJIS = {
+  pollo:"🍗",tomate:"🍅",ajo:"🧄",arroz:"🍚",pasta:"🍝",huevo:"🥚",cebolla:"🧅",zanahoria:"🥕",
+  papa:"🥔",lechuga:"🥬",atún:"🐟",limón:"🍋",palta:"🥑",banana:"🍌",manzana:"🍎",yogur:"🥛",
+  leche:"🥛",queso:"🧀",manteca:"🧈",harina:"🌾",aceite:"🫙",sal:"🧂",espinaca:"🥬",morrón:"🫑",
+  default:"🥄"
+};
+
+function getIngrEmoji(name){
+  const n=name.toLowerCase();
+  for(const k of Object.keys(INGR_EMOJIS)){if(n.includes(k))return INGR_EMOJIS[k];}
+  return INGR_EMOJIS.default;
+}
+
 const DEFAULT_RECIPES = [
-  {id:1,name:"Pollo al limón con ajo",time:"30 min",calories:380,description:"Pollo jugoso con limón y ajo, ideal para una cena liviana y nutritiva.",ingredients:["pollo","limón","ajo","aceite de oliva","perejil"],protein:"42g",carbs:"5g",fat:"18g",steps:["Salpimentar los trozos de pollo y dejar reposar 10 minutos.","Dorar el ajo picado en aceite de oliva a fuego medio.","Agregar el pollo y cocinar 8 minutos de cada lado.","Exprimir el limón encima y terminar con perejil fresco."],benefits:[{ingredient:"Pollo",benefit:"Proteína magra de alto valor biológico, fundamental para regenerar músculo."},{ingredient:"Ajo",benefit:"Contiene alicina, potente antiinflamatorio que mejora la circulación."},{ingredient:"Limón",benefit:"Rico en vitamina C, potencia la absorción de hierro."}]},
-  {id:2,name:"Arroz con verduras salteadas",time:"20 min",calories:290,description:"Bowl de arroz con verduras coloridas, liviano y lleno de fibra.",ingredients:["arroz","zanahoria","cebolla","ajo","aceite","sal"],protein:"6g",carbs:"58g",fat:"7g",steps:["Cocinar el arroz según las instrucciones.","Cortar zanahoria y cebolla en juliana.","Saltear las verduras con ajo 5 minutos.","Mezclar con el arroz y ajustar sal."],benefits:[{ingredient:"Arroz",benefit:"Carbohidrato de liberación sostenida que provee energía estable."},{ingredient:"Zanahoria",benefit:"Alta en betacaroteno, esencial para la visión y la piel."}]},
-  {id:3,name:"Tortilla de huevo y vegetales",time:"15 min",calories:260,description:"Tortilla esponjosa con verduras, perfecta para cualquier momento.",ingredients:["huevo","cebolla","morrón","aceite","sal","pimienta"],protein:"18g",carbs:"8g",fat:"17g",steps:["Batir los huevos con sal y pimienta.","Saltear cebolla y morrón hasta ablandar.","Agregar los huevos sobre las verduras.","Cocinar a fuego bajo tapado hasta que cuaje."],benefits:[{ingredient:"Huevo",benefit:"Proteína completa con todos los aminoácidos esenciales."},{ingredient:"Morrón",benefit:"Uno de los vegetales más ricos en vitamina C."}]},
-  {id:4,name:"Pasta con tomate y albahaca",time:"25 min",calories:420,description:"Clásico italiano con tomate fresco y albahaca.",ingredients:["pasta","tomate","ajo","albahaca","aceite de oliva","sal"],protein:"12g",carbs:"72g",fat:"10g",steps:["Hervir la pasta en agua con sal.","Rehogar el ajo en aceite.","Agregar tomate y cocinar 10 minutos.","Servir con albahaca fresca."],benefits:[{ingredient:"Tomate",benefit:"Rico en licopeno que se activa con el calor."},{ingredient:"Albahaca",benefit:"Propiedades antibacterianas y calmantes."}]},
-  {id:5,name:"Ensalada de atún y tomate",time:"10 min",calories:220,description:"Ensalada fresca de atún lista en minutos.",ingredients:["atún","tomate","cebolla","limón","aceite","sal"],protein:"28g",carbs:"6g",fat:"9g",steps:["Escurrir el atún.","Cortar tomate y cebolla.","Mezclar con aceite y limón.","Servir frío."],benefits:[{ingredient:"Atún",benefit:"Fuente de omega-3 y proteína magra."},{ingredient:"Tomate",benefit:"Hidratante con vitaminas C y K."}]},
+  {id:1,name:"Pollo al limón con ajo",cat:"Carnes",time:"30 min",calories:380,description:"Pollo jugoso marinado en limón y ajo, salteado a fuego vivo. Ligero, proteico y lleno de sabor mediterráneo.",ingredients:["pollo","limón","ajo","aceite de oliva","perejil"],protein:"42g",carbs:"5g",fat:"18g",tip:"Marinar el pollo al menos 30 minutos antes para potenciar el sabor.",steps:["Salpimentar el pollo y dejar reposar 10 minutos.","Dorar el ajo picado en aceite de oliva a fuego medio hasta que dore.","Sellar el pollo 8 minutos de cada lado hasta que esté dorado.","Exprimir el limón encima, bajar el fuego y cocinar 5 minutos más.","Terminar con perejil fresco picado y servir."],benefits:[{ingredient:"Pollo",emoji:"🍗",benefit:"Proteína magra de alto valor biológico. Fundamental para regenerar músculo y mantener saciedad.",tag:"💪 Proteína",tagColor:"#EAF5FF",tagText:"#1A5E8A"},{ingredient:"Ajo",emoji:"🧄",benefit:"Contiene alicina, potente antiinflamatorio natural que mejora la circulación y refuerza el sistema inmune.",tag:"🛡 Inmunidad",tagColor:"#EAF0FF",tagText:"#1A3A8A"},{ingredient:"Limón",emoji:"🍋",benefit:"Rico en vitamina C. Potencia la absorción del hierro del pollo y actúa como antioxidante.",tag:"✨ Vitamina C",tagColor:"#FFFDE0",tagText:"#7A5A00"}]},
+  {id:2,name:"Arroz con verduras salteadas",cat:"Vegetariano",time:"20 min",calories:290,description:"Bowl reconfortante de arroz integral con verduras coloridas. Liviano, nutritivo y listo en 20 minutos.",ingredients:["arroz","zanahoria","cebolla","ajo","aceite","sal"],protein:"6g",carbs:"58g",fat:"7g",tip:"Usar arroz integral duplica la fibra y los nutrientes.",steps:["Cocinar el arroz según las instrucciones del paquete.","Cortar zanahoria y cebolla en juliana fina.","Calentar aceite en sartén y dorar el ajo 1 minuto.","Saltear zanahoria y cebolla a fuego alto 5 minutos.","Mezclar el arroz con las verduras, ajustar sal y servir."],benefits:[{ingredient:"Arroz",emoji:"🍚",benefit:"Carbohidrato de liberación sostenida. Provee energía estable sin picos de glucosa en sangre.",tag:"⚡ Energía",tagColor:"#FFF8E5",tagText:"#7A4A00"},{ingredient:"Zanahoria",emoji:"🥕",benefit:"Altísima en betacaroteno, precursor de vitamina A. Esencial para la visión, la piel y las defensas.",tag:"👁 Vitamina A",tagColor:"#FFF0E5",tagText:"#7A3A00"},{ingredient:"Cebolla",emoji:"🧅",benefit:"Contiene quercetina, flavonoide con propiedades antiinflamatorias y antioxidantes.",tag:"🌿 Antioxidante",tagColor:"#E5F5EA",tagText:"#0A5C35"}]},
+  {id:3,name:"Tortilla de huevo y vegetales",cat:"Desayunos",time:"15 min",calories:260,description:"Tortilla esponjosa con verduras de estación. Perfecta a cualquier hora, rápida y muy nutritiva.",ingredients:["huevo","cebolla","morrón","aceite","sal","pimienta"],protein:"18g",carbs:"8g",fat:"17g",tip:"Tapar la sartén al final para que cuaje sin dar vuelta.",steps:["Batir los huevos con sal, pimienta y una cucharada de agua.","Cortar cebolla y morrón en cubos pequeños.","Saltear las verduras en aceite hasta ablandar, 4 minutos.","Verter los huevos batidos sobre las verduras.","Cocinar a fuego bajo tapado 4-5 minutos hasta que cuaje."],benefits:[{ingredient:"Huevo",emoji:"🥚",benefit:"Proteína completa con todos los aminoácidos esenciales. La yema aporta colina, clave para el cerebro.",tag:"🧠 Colina",tagColor:"#EAF5FF",tagText:"#1A5E8A"},{ingredient:"Morrón",emoji:"🫑",benefit:"Uno de los vegetales más ricos en vitamina C. Supera a la naranja en contenido por peso.",tag:"✨ Vitamina C",tagColor:"#FFFDE0",tagText:"#7A5A00"},{ingredient:"Cebolla",emoji:"🧅",benefit:"Prebiótico natural que alimenta la microbiota intestinal y mejora la digestión.",tag:"🦠 Probiótico",tagColor:"#E5F5EA",tagText:"#0A5C35"}]},
+  {id:4,name:"Pasta con tomate y albahaca",cat:"Pastas",time:"25 min",calories:420,description:"El clásico italiano de toda la vida. Tomate fresco, albahaca aromática y un buen aceite de oliva.",ingredients:["pasta","tomate","ajo","aceite de oliva","sal"],protein:"12g",carbs:"72g",fat:"10g",tip:"No enjuaguar la pasta: el almidón ayuda a que la salsa se adhiera.",steps:["Hervir agua con sal abundante y cocinar la pasta al dente.","Rehogar el ajo laminado en aceite a fuego muy bajo, sin quemar.","Agregar los tomates picados y cocinar 10 minutos hasta reducir.","Escurrir la pasta y mezclar con la salsa en la sartén 1 minuto.","Agregar albahaca fresca y servir inmediatamente."],benefits:[{ingredient:"Tomate",emoji:"🍅",benefit:"Fuente de licopeno, antioxidante que se activa con el calor y protege las células del daño oxidativo.",tag:"🛡 Licopeno",tagColor:"#FFF0E5",tagText:"#7A3A00"},{ingredient:"Ajo",emoji:"🧄",benefit:"Activa enzimas digestivas y tiene efecto prebiótico beneficioso para la microbiota intestinal.",tag:"🌿 Digestivo",tagColor:"#E5F5EA",tagText:"#0A5C35"},{ingredient:"Aceite de oliva",emoji:"🫙",benefit:"Grasa monoinsaturada que reduce el colesterol LDL y protege el sistema cardiovascular.",tag:"❤️ Corazón",tagColor:"#FFE5E5",tagText:"#7A0A0A"}]},
+  {id:5,name:"Ensalada de atún y tomate",cat:"Ensaladas",time:"10 min",calories:220,description:"Ensalada fresca, proteica y lista en minutos. Perfecta para el almuerzo o una cena liviana.",ingredients:["atún","tomate","cebolla","limón","aceite","sal"],protein:"28g",carbs:"6g",fat:"9g",tip:"Agregar una pizca de cúrcuma potencia el efecto antiinflamatorio.",steps:["Escurrir muy bien el atún en conserva.","Cortar tomate y cebolla en cubos pequeños.","Mezclar en bowl con aceite, jugo de limón y sal.","Dejar reposar 5 minutos para que se integren los sabores.","Servir frío o a temperatura ambiente."],benefits:[{ingredient:"Atún",emoji:"🐟",benefit:"Fuente concentrada de omega-3 y proteína magra. Esencial para la salud cardiovascular y cerebral.",tag:"🐠 Omega-3",tagColor:"#EAF5FF",tagText:"#1A5E8A"},{ingredient:"Tomate",emoji:"🍅",benefit:"Hidratante natural con vitaminas C y K, y el antioxidante licopeno.",tag:"💧 Hidratante",tagColor:"#FFF0E5",tagText:"#7A3A00"},{ingredient:"Limón",emoji:"🍋",benefit:"La vitamina C del limón potencia la absorción del hierro no-hemo presente en el atún.",tag:"⚡ Absorción",tagColor:"#FFFDE0",tagText:"#7A5A00"}]},
+  {id:6,name:"Sopa de verduras casera",cat:"Sopas",time:"35 min",calories:180,description:"Sopa nutritiva y reconfortante, ideal para el frío. Baja en calorías y alta en nutrientes.",ingredients:["zanahoria","papa","cebolla","ajo","aceite","sal"],protein:"4g",carbs:"32g",fat:"4g",tip:"Agregar un chorrito de aceite de oliva crudo al servir realza todo el sabor.",steps:["Pelar y cortar todas las verduras en cubos medianos.","Rehogar cebolla y ajo en aceite hasta transparentar, 5 minutos.","Agregar zanahoria y papa, cubrir con agua o caldo.","Cocinar a fuego medio 20 minutos hasta tiernas.","Licuar la mitad para darle cremosidad, salpimentar y servir."],benefits:[{ingredient:"Zanahoria",emoji:"🥕",benefit:"Betacaroteno y fibra soluble que mejora el tránsito intestinal y reduce el colesterol.",tag:"🌿 Fibra",tagColor:"#FFF0E5",tagText:"#7A3A00"},{ingredient:"Papa",emoji:"🥔",benefit:"Potasio natural que regula la presión arterial y la función muscular y nerviosa.",tag:"⚡ Potasio",tagColor:"#FFF8E5",tagText:"#7A4A00"},{ingredient:"Cebolla",emoji:"🧅",benefit:"Diurético suave y fuente de quercetina antiinflamatoria.",tag:"🛡 Antiinflamatorio",tagColor:"#E5F5EA",tagText:"#0A5C35"}]},
+  {id:7,name:"Tostadas con palta y huevo",cat:"Desayunos",time:"10 min",calories:350,description:"El desayuno más trendy hecho de forma nutritiva. Grasas buenas, proteína y energía para el día.",ingredients:["pan","palta","huevo","limón","sal","pimienta"],protein:"14g",carbs:"30g",fat:"20g",tip:"Agregar semillas de sésamo o chía encima suma omega-3 y textura.",steps:["Tostar el pan hasta que esté bien dorado y crocante.","Aplastar la palta con jugo de limón, sal y pimienta.","Escalfar el huevo en agua con un chorrito de vinagre, 3 minutos.","Untar generosamente la palta sobre el pan tostado.","Colocar el huevo encima y terminar con pimienta negra."],benefits:[{ingredient:"Palta",emoji:"🥑",benefit:"Rica en grasas monoinsaturadas, potasio y vitamina E. Excelente para la piel, el corazón y la saciedad.",tag:"❤️ Grasas buenas",tagColor:"#FFE5E5",tagText:"#7A0A0A"},{ingredient:"Huevo",emoji:"🥚",benefit:"Proteína de alto valor biológico con todos los aminoácidos esenciales que el cuerpo necesita.",tag:"💪 Proteína",tagColor:"#EAF5FF",tagText:"#1A5E8A"},{ingredient:"Pan",emoji:"🍞",benefit:"Carbohidrato base que provee energía rápida y fibra si es integral.",tag:"⚡ Energía",tagColor:"#FFF8E5",tagText:"#7A4A00"}]},
+  {id:8,name:"Revuelto de huevo con espinaca",cat:"Desayunos",time:"12 min",calories:230,description:"Revuelto cremoso con espinaca fresca. El desayuno proteico que te da energía toda la mañana.",ingredients:["huevo","espinaca","ajo","aceite","sal","pimienta"],protein:"16g",carbs:"4g",fat:"16g",tip:"Cocinar a fuego muy bajo y retirar antes de que esté del todo seco para que quede cremoso.",steps:["Lavar bien la espinaca y escurrir.","Saltear el ajo en aceite a fuego medio hasta dorar levemente.","Agregar la espinaca y cocinar hasta que reduzca, 2 minutos.","Batir los huevos con sal y pimienta, vercar sobre la espinaca.","Revolver suavemente a fuego bajo hasta punto cremoso."],benefits:[{ingredient:"Espinaca",emoji:"🥬",benefit:"Rica en hierro, folato y vitamina K. Fundamental para la producción de glóbulos rojos y la coagulación.",tag:"🩸 Hierro",tagColor:"#EAF5FF",tagText:"#1A5E8A"},{ingredient:"Huevo",emoji:"🥚",benefit:"Proteína completa y yema rica en colina, nutriente esencial para la memoria y el cerebro.",tag:"🧠 Colina",tagColor:"#E5EAF5",tagText:"#1A2A8A"},{ingredient:"Ajo",emoji:"🧄",benefit:"Activa enzimas digestivas y tiene efecto prebiótico beneficioso para la microbiota intestinal.",tag:"🌿 Digestivo",tagColor:"#E5F5EA",tagText:"#0A5C35"}]},
+  {id:9,name:"Lentejas guisadas",cat:"Vegetariano",time:"40 min",calories:340,description:"El guiso más nutritivo de la cocina casera. Proteína vegetal completa con hierro y fibra en abundancia.",ingredients:["lentejas","tomate","zanahoria","cebolla","ajo","aceite","sal"],protein:"20g",carbs:"48g",fat:"6g",tip:"Agregar un chorrito de vinagre al servir realza el sabor y ayuda a absorber el hierro.",steps:["Remojar las lentejas 30 minutos y escurrir bien.","Rehogar cebolla y ajo picados en aceite 5 minutos.","Agregar zanahoria en cubos y tomate picado, cocinar 3 minutos.","Incorporar las lentejas con agua o caldo a cubrir, sal y pimentón.","Cocinar 25-30 minutos a fuego medio hasta tiernas."],benefits:[{ingredient:"Lentejas",emoji:"🫘",benefit:"Proteína vegetal con hierro no-hemo y fibra soluble que regula el colesterol y el azúcar en sangre.",tag:"💪 Proteína vegetal",tagColor:"#EAF5FF",tagText:"#1A5E8A"},{ingredient:"Zanahoria",emoji:"🥕",benefit:"Betacaroteno y antioxidantes que combaten el estrés oxidativo y protegen la visión.",tag:"👁 Antioxidante",tagColor:"#FFF0E5",tagText:"#7A3A00"},{ingredient:"Tomate",emoji:"🍅",benefit:"La vitamina C del tomate potencia la absorción del hierro de las lentejas hasta en un 70%.",tag:"⚡ Absorción hierro",tagColor:"#FFFDE0",tagText:"#7A5A00"}]},
+  {id:10,name:"Yogur con frutas y semillas",cat:"Desayunos",time:"5 min",calories:200,description:"Bowl de yogur cremoso con fruta fresca y semillas. Antioxidante, probiótico y listo en 5 minutos.",ingredients:["yogur","banana","manzana","miel"],protein:"10g",carbs:"34g",fat:"4g",tip:"Agregar semillas de chía la noche anterior para obtener un pudding más cremoso.",steps:["Servir el yogur en un bowl profundo.","Cortar banana en rodajas y manzana en cubos pequeños.","Distribuir las frutas sobre el yogur.","Rociar con miel al gusto.","Terminar con granola o semillas de chía si tenés."],benefits:[{ingredient:"Yogur",emoji:"🥛",benefit:"Probióticos vivos que mejoran la microbiota intestinal, fortalecen el sistema inmune y la digestión.",tag:"🦠 Probiótico",tagColor:"#E5F5EA",tagText:"#0A5C35"},{ingredient:"Banana",emoji:"🍌",benefit:"Alta en potasio y vitamina B6. Excelente para la energía rápida y la función muscular.",tag:"⚡ Potasio",tagColor:"#FFF8E5",tagText:"#7A4A00"},{ingredient:"Manzana",emoji:"🍎",benefit:"Fibra soluble pectina que regula el colesterol, alimenta las bacterias beneficiosas del intestino.",tag:"🌿 Fibra",tagColor:"#E5F5EA",tagText:"#0A5C35"}]},
+  {id:11,name:"Milanesa al horno",cat:"Carnes",time:"35 min",calories:410,description:"La clásica milanesa argentina sin fritura. Crocante por fuera, jugosa por dentro, con menos grasa.",ingredients:["carne","pan rallado","huevo","ajo","perejil","sal","aceite"],protein:"38g",carbs:"20g",fat:"16g",tip:"Presionar bien el pan rallado con las manos para que se adhiera mejor.",steps:["Mezclar pan rallado con ajo y perejil picado fino.","Salpimentar la carne y pasar por huevo batido.","Empanisar con el pan rallado presionando bien.","Colocar en bandeja con papel manteca y un hilo de aceite.","Hornear 20 minutos a 200°C, dar vuelta a la mitad."],benefits:[{ingredient:"Carne",emoji:"🥩",benefit:"Proteína de alto valor biológico con zinc, hierro hemo de fácil absorción y vitamina B12.",tag:"🩸 Hierro hemo",tagColor:"#FFE5E5",tagText:"#7A0A0A"},{ingredient:"Huevo",emoji:"🥚",benefit:"Actúa como pegamento nutritivo aportando proteína extra y lecitina emulsionante.",tag:"💪 Proteína",tagColor:"#EAF5FF",tagText:"#1A5E8A"},{ingredient:"Perejil",emoji:"🌿",benefit:"Rico en vitamina C, vitamina K y flavonoides con efecto antiinflamatorio y digestivo.",tag:"✨ Vitaminas",tagColor:"#E5F5EA",tagText:"#0A5C35"}]},
+  {id:12,name:"Caldo de pollo casero",cat:"Sopas",time:"60 min",calories:120,description:"El remedio de la abuela hecho de forma simple. Reconstituyente, cálido y profundamente nutritivo.",ingredients:["pollo","zanahoria","cebolla","ajo","apio","sal"],protein:"14g",carbs:"8g",fat:"5g",tip:"Cocinar a fuego muy bajo con tapa para un caldo más claro y limpio.",steps:["Poner el pollo con las verduras en olla con agua fría.","Llevar a hervor y retirar la espuma que se forme.","Bajar el fuego al mínimo y cocinar tapado 45 minutos.","Colar el caldo y desmenuzar el pollo si se va a servir.","Salpimentar, agregar fideos si se desea y servir caliente."],benefits:[{ingredient:"Pollo",emoji:"🍗",benefit:"El colágeno del caldo refuerza articulaciones, intestino y piel. La L-glutamina sana la mucosa intestinal.",tag:"🦴 Colágeno",tagColor:"#EAF5FF",tagText:"#1A5E8A"},{ingredient:"Zanahoria",emoji:"🥕",benefit:"Betacaroteno y vitamina C que refuerzan las defensas en momentos de enfermedad.",tag:"🛡 Defensas",tagColor:"#FFF0E5",tagText:"#7A3A00"},{ingredient:"Apio",emoji:"🌿",benefit:"Diurético natural con vitamina K y efecto antiinflamatorio que ayuda a la recuperación.",tag:"💧 Diurético",tagColor:"#E5F5EA",tagText:"#0A5C35"}]},
 ];
-const Logo = () => (<svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#3C3489"/><circle cx="13" cy="15" r="7" fill="#AFA9EC" opacity="0.9"/><circle cx="22" cy="13" r="7" fill="#7F77DD"/><circle cx="17" cy="22" r="7" fill="#CECBF6" opacity="0.85"/></svg>);
+
 function loadRecipes(){try{const s=localStorage.getItem(STORAGE_KEY);return s?JSON.parse(s):DEFAULT_RECIPES;}catch{return DEFAULT_RECIPES;}}
 function saveRecipes(r){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(r));}catch{}}
-function calcMatch(recipe,userIngredients){if(!userIngredients.length)return 0;const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");const matched=userIngredients.filter(ui=>recipe.ingredients.some(ri=>norm(ri).includes(norm(ui))||norm(ui).includes(norm(ri))));return Math.round((matched.length/recipe.ingredients.length)*100);}
-function AdminLogin({onLogin}){const[pass,setPass]=useState('');const[error,setError]=useState('');const attempt=()=>{if(pass===ADMIN_PASSWORD){onLogin();setError('');}else setError('Contraseña incorrecta.');};return(<div className="login-wrap"><div style={{display:'flex',alignItems:'center',gap:10,marginBottom:16}}><Logo/><div><span style={{fontSize:18,fontWeight:700,color:'#26215C'}}>chef</span><span style={{fontSize:18,fontWeight:300,color:'#7F77DD'}}>it</span></div></div><p className="login-title">Panel de administración</p><p className="login-sub">Ingresá tu contraseña para gestionar las recetas.</p><input type="password" className="login-input" placeholder="Contraseña" value={pass} onChange={e=>setPass(e.target.value)} onKeyDown={e=>e.key==='Enter'&&attempt()}/><button className="login-btn" onClick={attempt}>Ingresar</button>{error&&<p className="login-error">{error}</p>}</div>);}
-function AdminPanel({recipes,setRecipes,onLogout}){const empty={name:'',time:'',calories:'',description:'',ingredientsText:'',protein:'',carbs:'',fat:'',stepsText:'',benefitsText:''};const[form,setForm]=useState(empty);const[success,setSuccess]=useState('');const[editing,setEditing]=useState(null);const f=(k,v)=>setForm(p=>({...p,[k]:v}));const save=()=>{if(!form.name||!form.ingredientsText)return;const recipe={id:editing||Date.now(),name:form.name,time:form.time||'30 min',calories:parseInt(form.calories)||0,description:form.description,ingredients:form.ingredientsText.split(',').map(s=>s.trim()).filter(Boolean),protein:form.protein||'0g',carbs:form.carbs||'0g',fat:form.fat||'0g',steps:form.stepsText.split('\n').map(s=>s.trim()).filter(Boolean),benefits:form.benefitsText.split('\n').filter(Boolean).map(line=>{const[ingredient,...rest]=line.split(':');return{ingredient:ingredient?.trim(),benefit:rest.join(':').trim()};}).filter(b=>b.ingredient&&b.benefit)};const updated=editing?recipes.map(r=>r.id===editing?recipe:r):[...recipes,recipe];setRecipes(updated);saveRecipes(updated);setForm(empty);setEditing(null);setSuccess(editing?`"${recipe.name}" actualizada.`:`"${recipe.name}" agregada.`);setTimeout(()=>setSuccess(''),3000);};const del=(id)=>{const updated=recipes.filter(r=>r.id!==id);setRecipes(updated);saveRecipes(updated);};const edit=(r)=>{setEditing(r.id);setForm({name:r.name,time:r.time,calories:r.calories,description:r.description,ingredientsText:r.ingredients.join(', '),protein:r.protein,carbs:r.carbs,fat:r.fat,stepsText:r.steps.join('\n'),benefitsText:r.benefits.map(b=>`${b.ingredient}: ${b.benefit}`).join('\n')});window.scrollTo(0,0);};const reset=()=>{saveRecipes(DEFAULT_RECIPES);setRecipes(DEFAULT_RECIPES);setSuccess('Recetas restablecidas.');setTimeout(()=>setSuccess(''),3000);};
-return(<div className="admin-wrap"><div className="admin-header"><div className="admin-title"><Logo/>chefit admin<span className="admin-badge">{recipes.length} recetas</span></div><button className="admin-logout" onClick={onLogout}>salir ×</button></div><div className="admin-body">{success&&<div className="success-msg">✓ {success}</div>}<div className="admin-section"><p className="admin-label">{editing?'✏️ Editando receta':'+ Nueva receta'}</p><p className="hint">Ingredientes separados por coma. Pasos y beneficios uno por línea.</p><input className="admin-input" placeholder="Nombre de la receta *" value={form.name} onChange={e=>f('name',e.target.value)}/><input className="admin-input" placeholder="Descripción corta" value={form.description} onChange={e=>f('description',e.target.value)}/><div className="admin-row"><input className="admin-input" placeholder="Tiempo (ej: 30 min)" value={form.time} onChange={e=>f('time',e.target.value)}/><input className="admin-input" placeholder="Calorías (ej: 350)" value={form.calories} onChange={e=>f('calories',e.target.value)}/></div><div className="admin-row"><input className="admin-input" placeholder="Proteína (ej: 35g)" value={form.protein} onChange={e=>f('protein',e.target.value)}/><input className="admin-input" placeholder="Carbos (ej: 40g)" value={form.carbs} onChange={e=>f('carbs',e.target.value)}/></div><input className="admin-input" placeholder="Grasas (ej: 12g)" value={form.fat} onChange={e=>f('fat',e.target.value)}/><input className="admin-input" placeholder="Ingredientes separados por coma: pollo, ajo, limón *" value={form.ingredientsText} onChange={e=>f('ingredientsText',e.target.value)}/><textarea className="admin-textarea" placeholder={"Pasos (uno por línea):\nDorar el ajo.\nAgregar el pollo..."} value={form.stepsText} onChange={e=>f('stepsText',e.target.value)}/><textarea className="admin-textarea" placeholder={"Beneficios (Ingrediente: beneficio):\nPollo: proteína magra.\nAjo: antiinflamatorio."} value={form.benefitsText} onChange={e=>f('benefitsText',e.target.value)}/><div style={{display:'flex',gap:8}}><button className="admin-btn" onClick={save}>{editing?'Guardar cambios':'+ Agregar receta'}</button>{editing&&<button className="admin-btn danger" onClick={()=>{setForm(empty);setEditing(null);}}>Cancelar</button>}</div></div><div className="admin-section"><p className="admin-label">Recetas cargadas ({recipes.length})</p>{recipes.map(r=>(<div key={r.id} className="recipe-row-admin"><div style={{flex:1,minWidth:0}}><p className="recipe-row-admin-name">{r.name}</p><p className="recipe-row-admin-meta">{r.ingredients.join(', ')} · {r.time} · {r.calories} kcal</p></div><div className="recipe-row-admin-actions"><button className="icon-btn" onClick={()=>edit(r)}>✏️</button><button className="icon-btn del" onClick={()=>del(r.id)}>🗑</button></div></div>))}</div><div className="admin-section"><p className="admin-label">Zona de peligro</p><button className="admin-btn danger" onClick={reset}>↺ Restablecer recetas originales</button></div></div></div>);}
-function UserApp({recipes}){const[screen,setScreen]=useState('home');const[ingredients,setIngredients]=useState([]);const[inputVal,setInputVal]=useState('');const[results,setResults]=useState([]);const[selected,setSelected]=useState(null);const inputRef=useRef();const addIngredient=()=>{const v=inputVal.trim();if(!v||ingredients.map(i=>i.toLowerCase()).includes(v.toLowerCase()))return;setIngredients(p=>[...p,v]);setInputVal('');inputRef.current?.focus();};const removeIngredient=(i)=>setIngredients(p=>p.filter((_,idx)=>idx!==i));const handleKey=(e)=>{if(e.key==='Enter')addIngredient();};const search=()=>{const scored=recipes.map(r=>({...r,match:calcMatch(r,ingredients)})).filter(r=>r.match>=20).sort((a,b)=>b.match-a.match);setResults(scored);setScreen('results');};const mc=(m)=>m>=90?'match-badge match-full':m>=70?'match-badge match-high':'match-badge match-mid';const sn=screen==='home'?1:screen==='results'?2:3;
-return(<div className="app"><div className="header"><div className="header-logo"><div style={{width:36,height:36,flexShrink:0}}><Logo/></div><div style={{display:'flex',alignItems:'baseline',gap:2}}><span className="logo-chef">chef</span><span className="logo-it">it</span></div></div><div className="header-sub">cook smarter</div></div><div className="content"><div className="steps"><div className={`step ${sn>=1?'done':''}`}/><div className={`step ${sn>=2?sn>2?'done':'active':''}`}/><div className={`step ${sn>=3?'active':''}`}/></div>{screen==='home'&&<><span className="free-badge">✓ Sin registro · 100% gratis</span><p className="section-label">¿Qué tenés en casa?</p><div className="tags">{!ingredients.length?<span className="empty-tags">Agregá tus ingredientes abajo...</span>:ingredients.map((ing,i)=>(<span key={i} className="tag">{ing}<button className="tag-x" onClick={()=>removeIngredient(i)}>×</button></span>))}</div><div className="input-row"><input ref={inputRef} className="ing-input" placeholder="Ej: pollo, tomate, huevo..." value={inputVal} onChange={e=>setInputVal(e.target.value)} onKeyDown={handleKey}/><button className="add-btn" onClick={addIngredient}>+</button></div><button className="search-btn" onClick={search} disabled={!ingredients.length}>🍳 Ver recetas sugeridas</button></>}{screen==='results'&&<><div className="results-header"><p className="results-title">Recetas para vos</p><button className="back-btn" onClick={()=>setScreen('home')}>← cambiar</button></div><p className="section-label" style={{marginBottom:12}}>{ingredients.join(' · ')}</p>{!results.length?<div className="no-results">No encontramos recetas.<br/>Probá con <strong>pollo, tomate, huevo, arroz o pasta.</strong></div>:<div className="recipe-list">{results.map((r,i)=>(<div key={i} className="recipe-card" onClick={()=>{setSelected(r);setScreen('detail');}}><div className="recipe-top"><span className="recipe-name">{r.name}</span><span className={mc(r.match)}>{r.match}%</span></div><div className="recipe-meta"><span className="meta-item">⏱ {r.time}</span><span className="meta-item">🔥 {r.calories} kcal</span></div><p className="recipe-desc">{r.description}</p></div>))}</div>}</>}{screen==='detail'&&selected&&<><button className="back-btn" onClick={()=>setScreen('results')} style={{marginBottom:14}}>← volver</button><h2 className="detail-name">{selected.name}</h2><span className="detail-badge">Receta Chefit ✦</span><p className="detail-desc">{selected.description}</p><p className="section-label">Aporte nutricional</p><div className="nutr-grid"><div className="nutr-card"><div className="nutr-val">{selected.protein}</div><div className="nutr-label">Proteína</div></div><div className="nutr-card"><div className="nutr-val">{selected.carbs}</div><div className="nutr-label">Carbos</div></div><div className="nutr-card"><div className="nutr-val">{selected.fat}</div><div className="nutr-label">Grasas</div></div><div className="nutr-card"><div className="nutr-val">{selected.calories}</div><div className="nutr-label">kcal</div></div></div><p className="section-label">Beneficios por ingrediente</p><div style={{marginBottom:18}}>{selected.benefits.map((b,i)=>(<div key={i} className="ingr-benefit"><div className="ingr-dot"/><div><div className="ingr-name-b">{b.ingredient}</div><div className="ingr-text">{b.benefit}</div></div></div>))}</div><p className="section-label">Preparación paso a paso</p><ol className="steps-list">{selected.steps.map((s,i)=><li key={i}>{s}</li>)}</ol></>}</div></div>);}
-function Root(){const[mode,setMode]=useState('user');const[adminLogged,setAdminLogged]=useState(false);const[recipes,setRecipes]=useState(loadRecipes);useEffect(()=>{if(window.location.hash==='#admin')setMode('admin');},[]);if(mode==='admin'){if(!adminLogged)return<AdminLogin onLogin={()=>setAdminLogged(true)}/>;return<AdminPanel recipes={recipes} setRecipes={setRecipes} onLogout={()=>{setAdminLogged(false);setMode('user');}}/>;}return<UserApp recipes={recipes}/>;}
+
+function calcMatch(recipe,userIngredients){
+  if(!userIngredients.length)return 0;
+  const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const matched=userIngredients.filter(ui=>recipe.ingredients.some(ri=>norm(ri).includes(norm(ui))||norm(ui).includes(norm(ri))));
+  return Math.round((matched.length/recipe.ingredients.length)*100);
+}
+
+function matchClass(m){return m>=90?"match-badge m100":m>=70?"match-badge m80":"match-badge m60";}
+
+const SUGGESTIONS=["pollo","tomate","huevo","arroz","pasta","palta","banana","zanahoria","cebolla","espinaca","atún","papa"];
+const CATS=["Todas","Carnes","Pastas","Ensaladas","Sopas","Desayunos","Vegetariano","Pescados"];
+
+// ADMIN LOGIN
+function AdminLogin({onLogin}){
+  const[pass,setPass]=useState('');const[err,setErr]=useState('');
+  const attempt=()=>{if(pass===ADMIN_PASSWORD){onLogin();}else setErr('Contraseña incorrecta.');};
+  return(
+    <div className="login-wrap">
+      <div className="login-logo">chef<span>it</span></div>
+      <div className="login-sub">Panel de administración</div>
+      <input type="password" className="login-input" placeholder="Contraseña" value={pass} onChange={e=>setPass(e.target.value)} onKeyDown={e=>e.key==='Enter'&&attempt()}/>
+      <button className="login-btn" onClick={attempt}>Ingresar</button>
+      {err&&<p className="login-error">{err}</p>}
+    </div>
+  );
+}
+
+// ADMIN PANEL
+function AdminPanel({recipes,setRecipes,onLogout}){
+  const empty={name:'',cat:'Carnes',time:'',calories:'',description:'',ingredientsText:'',protein:'',carbs:'',fat:'',stepsText:'',benefitsText:'',tip:''};
+  const[form,setForm]=useState(empty);const[success,setSuccess]=useState('');const[editing,setEditing]=useState(null);
+  const f=(k,v)=>setForm(p=>({...p,[k]:v}));
+  const save=()=>{
+    if(!form.name||!form.ingredientsText)return;
+    const recipe={
+      id:editing||Date.now(),name:form.name,cat:form.cat,time:form.time||'30 min',
+      calories:parseInt(form.calories)||0,description:form.description,
+      ingredients:form.ingredientsText.split(',').map(s=>s.trim()).filter(Boolean),
+      protein:form.protein||'0g',carbs:form.carbs||'0g',fat:form.fat||'0g',tip:form.tip,
+      steps:form.stepsText.split('\n').map(s=>s.trim()).filter(Boolean),
+      benefits:form.benefitsText.split('\n').filter(Boolean).map(line=>{
+        const[ingredient,...rest]=line.split(':');
+        return{ingredient:ingredient?.trim(),emoji:getIngrEmoji(ingredient?.trim()||''),benefit:rest.join(':').trim(),tag:'🌿 Beneficio',tagColor:'#E5F5EA',tagText:'#0A5C35'};
+      }).filter(b=>b.ingredient&&b.benefit),
+    };
+    const updated=editing?recipes.map(r=>r.id===editing?recipe:r):[...recipes,recipe];
+    setRecipes(updated);saveRecipes(updated);setForm(empty);setEditing(null);
+    setSuccess(editing?`"${recipe.name}" actualizada.`:`"${recipe.name}" agregada.`);
+    setTimeout(()=>setSuccess(''),3000);
+  };
+  const del=(id)=>{const u=recipes.filter(r=>r.id!==id);setRecipes(u);saveRecipes(u);};
+  const edit=(r)=>{
+    setEditing(r.id);
+    setForm({name:r.name,cat:r.cat||'Carnes',time:r.time,calories:r.calories,description:r.description,
+      ingredientsText:r.ingredients.join(', '),protein:r.protein,carbs:r.carbs,fat:r.fat,tip:r.tip||'',
+      stepsText:r.steps.join('\n'),benefitsText:r.benefits.map(b=>`${b.ingredient}: ${b.benefit}`).join('\n')});
+    window.scrollTo(0,0);
+  };
+  const reset=()=>{saveRecipes(DEFAULT_RECIPES);setRecipes(DEFAULT_RECIPES);setSuccess('Recetas restablecidas.');setTimeout(()=>setSuccess(''),3000);};
+
+  return(
+    <div className="admin-wrap">
+      <div className="admin-header">
+        <div className="admin-title">
+          <span>chefit</span><span className="admin-badge">{recipes.length} recetas</span>
+        </div>
+        <button className="admin-logout" onClick={onLogout}>salir ×</button>
+      </div>
+      <div className="admin-body">
+        {success&&<div className="success-msg">✓ {success}</div>}
+        <div className="admin-section">
+          <div className="admin-label">{editing?'✏️ Editando':'+ Nueva receta'}</div>
+          <div className="admin-hint">Ingredientes separados por coma. Pasos y beneficios uno por línea. Beneficios formato: "Ingrediente: beneficio".</div>
+          <input className="admin-input" placeholder="Nombre *" value={form.name} onChange={e=>f('name',e.target.value)}/>
+          <select className="admin-input" value={form.cat} onChange={e=>f('cat',e.target.value)}>
+            {["Carnes","Pastas","Ensaladas","Sopas","Desayunos","Postres","Vegetariano","Pescados"].map(c=><option key={c}>{c}</option>)}
+          </select>
+          <input className="admin-input" placeholder="Descripción corta" value={form.description} onChange={e=>f('description',e.target.value)}/>
+          <div className="admin-row">
+            <input className="admin-input" placeholder="Tiempo (ej: 30 min)" value={form.time} onChange={e=>f('time',e.target.value)}/>
+            <input className="admin-input" placeholder="Calorías (ej: 350)" value={form.calories} onChange={e=>f('calories',e.target.value)}/>
+          </div>
+          <div className="admin-row">
+            <input className="admin-input" placeholder="Proteína (ej: 35g)" value={form.protein} onChange={e=>f('protein',e.target.value)}/>
+            <input className="admin-input" placeholder="Carbos (ej: 40g)" value={form.carbs} onChange={e=>f('carbs',e.target.value)}/>
+          </div>
+          <input className="admin-input" placeholder="Grasas (ej: 12g)" value={form.fat} onChange={e=>f('fat',e.target.value)}/>
+          <input className="admin-input" placeholder="Ingredientes separados por coma *" value={form.ingredientsText} onChange={e=>f('ingredientsText',e.target.value)}/>
+          <input className="admin-input" placeholder="Tip de cocina (opcional)" value={form.tip} onChange={e=>f('tip',e.target.value)}/>
+          <textarea className="admin-textarea" placeholder={"Pasos (uno por línea):\nDorar el ajo.\nAgregar el pollo..."} value={form.stepsText} onChange={e=>f('stepsText',e.target.value)}/>
+          <textarea className="admin-textarea" placeholder={"Beneficios (Ingrediente: beneficio):\nPollo: proteína magra.\nAjo: antiinflamatorio."} value={form.benefitsText} onChange={e=>f('benefitsText',e.target.value)}/>
+          <div style={{display:'flex',gap:8}}>
+            <button className="admin-btn" onClick={save}>{editing?'Guardar cambios':'+ Agregar receta'}</button>
+            {editing&&<button className="admin-btn secondary" onClick={()=>{setForm(empty);setEditing(null);}}>Cancelar</button>}
+          </div>
+        </div>
+        <div className="admin-section">
+          <div className="admin-label">Recetas cargadas ({recipes.length})</div>
+          {recipes.map(r=>(
+            <div key={r.id} className="recipe-admin-row">
+              <div style={{flex:1,minWidth:0}}>
+                <div className="recipe-admin-name">{r.name}</div>
+                <div className="recipe-admin-meta">{r.cat} · {r.ingredients.join(', ')} · {r.time}</div>
+              </div>
+              <div style={{display:'flex',gap:6,flexShrink:0}}>
+                <button className="admin-icon-btn" onClick={()=>edit(r)}>✏️</button>
+                <button className="admin-icon-btn del" onClick={()=>del(r.id)}>🗑</button>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="admin-section">
+          <div className="admin-label">Zona de peligro</div>
+          <button className="admin-btn danger" onClick={reset}>↺ Restablecer recetas originales</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// USER APP
+function UserApp({recipes}){
+  const[screen,setScreen]=useState('home');
+  const[ingredients,setIngredients]=useState([]);
+  const[inputVal,setInputVal]=useState('');
+  const[activeCat,setActiveCat]=useState('Todas');
+  const[results,setResults]=useState([]);
+  const[selected,setSelected]=useState(null);
+  const inputRef=useRef();
+
+  const addIngredient=(val)=>{
+    const v=(val||inputVal).trim();
+    if(!v||ingredients.map(i=>i.toLowerCase()).includes(v.toLowerCase()))return;
+    setIngredients(p=>[...p,v]);setInputVal('');inputRef.current?.focus();
+  };
+  const removeIngredient=(i)=>setIngredients(p=>p.filter((_,idx)=>idx!==i));
+  const handleKey=(e)=>{if(e.key==='Enter')addIngredient();};
+
+  const search=()=>{
+    const catFiltered=activeCat==='Todas'?recipes:recipes.filter(r=>r.cat===activeCat);
+    const scored=catFiltered.map(r=>({...r,match:calcMatch(r,ingredients)})).filter(r=>r.match>=20).sort((a,b)=>b.match-a.match);
+    setResults(scored);setScreen('results');
+  };
+
+  const sn=screen==='home'?1:screen==='results'?2:3;
+
+  return(
+    <div className="app">
+      <div className="header">
+        <div className="header-top">
+          <div className="logo">
+            <div className="logo-icon">🍳</div>
+            <div>
+              <div className="logo-text">chef<span>it</span></div>
+            </div>
+          </div>
+          <div className="header-badge">100% gratis</div>
+        </div>
+        <div className="header-sub">cook smarter</div>
+      </div>
+
+      <div className="content">
+        <div className="progress">
+          <div className={`prog-step ${sn>=1?'done':''}`}/>
+          <div className={`prog-step ${sn>=2?sn>2?'done':'active':''}`}/>
+          <div className={`prog-step ${sn>=3?'active':''}`}/>
+        </div>
+
+        {screen==='home'&&<>
+          <div className="sec-label">Categoría</div>
+          <div className="categories">
+            {CATS.map(c=>(
+              <div key={c} className={`cat-pill ${activeCat===c?'active':''}`} onClick={()=>setActiveCat(c)}>
+                {EMOJIS[c]||'🍽'} {c}
+              </div>
+            ))}
+          </div>
+
+          <div className="sec-label">¿Qué tenés en casa?</div>
+          <div className="tags">
+            {!ingredients.length
+              ?<span className="empty-tags">Agregá tus ingredientes abajo...</span>
+              :ingredients.map((ing,i)=>(
+                <span key={i} className="tag">
+                  {getIngrEmoji(ing)} {ing}
+                  <button className="tag-x" onClick={()=>removeIngredient(i)}>×</button>
+                </span>
+              ))
+            }
+          </div>
+
+          <div className="input-row">
+            <input ref={inputRef} className="ing-input" placeholder="Ej: pollo, tomate, huevo..." value={inputVal} onChange={e=>setInputVal(e.target.value)} onKeyDown={handleKey}/>
+            <button className="add-btn" onClick={()=>addIngredient()}>+</button>
+          </div>
+
+          <div className="sec-label" style={{marginTop:12}}>Sugerencias rápidas</div>
+          <div className="suggestions">
+            {SUGGESTIONS.filter(s=>!ingredients.includes(s)).slice(0,8).map(s=>(
+              <span key={s} className="sugg" onClick={()=>addIngredient(s)}>{getIngrEmoji(s)} {s}</span>
+            ))}
+          </div>
+
+          <button className="search-btn" onClick={search} disabled={!ingredients.length}>
+            🍳 Ver recetas sugeridas
+          </button>
+        </>}
+
+        {screen==='results'&&<>
+          <div className="results-header">
+            <div className="results-title">Recetas para vos</div>
+            <button className="back-link" onClick={()=>setScreen('home')}>← cambiar</button>
+          </div>
+          <div className="results-sub">{ingredients.map(i=>`${getIngrEmoji(i)} ${i}`).join(' · ')} · {results.length} recetas</div>
+          {!results.length
+            ?<div className="no-results">
+              <span className="no-results-icon">🤔</span>
+              <div className="no-results-title">No encontramos recetas</div>
+              <div className="no-results-sub">Probá con ingredientes como pollo, tomate, huevo, arroz o pasta. También podés cambiar la categoría.</div>
+            </div>
+            :<div className="recipe-list">
+              {results.map((r,i)=>(
+                <div key={i} className="recipe-card" onClick={()=>{setSelected(r);setScreen('detail');}}>
+                  <div className="rc-top">
+                    <div className="rc-emoji">{EMOJIS[r.cat]||'🍽'}</div>
+                    <div className="rc-info">
+                      <div className="rc-name">{r.name}</div>
+                      <div className="rc-cat">{r.cat}</div>
+                    </div>
+                    <div className="rc-match"><span className={matchClass(r.match)}>{r.match}%</span></div>
+                  </div>
+                  <div className="rc-meta">
+                    <span className="meta">⏱ {r.time}</span>
+                    <span className="meta">🔥 {r.calories} kcal</span>
+                  </div>
+                  <div className="rc-desc">{r.description}</div>
+                  <div className="rc-nutrients">
+                    <span className="nutr-chip prot">💪 {r.protein} proteína</span>
+                    <span className="nutr-chip carb">⚡ {r.carbs} carbos</span>
+                    <span className="nutr-chip fat">🫙 {r.fat} grasas</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          }
+        </>}
+
+        {screen==='detail'&&selected&&<>
+          <button className="detail-back" onClick={()=>setScreen('results')}>← volver a recetas</button>
+          <span className="detail-emoji">{EMOJIS[selected.cat]||'🍽'}</span>
+          <h2 className="detail-name">{selected.name}</h2>
+          <div style={{textAlign:'center',marginBottom:16}}>
+            <span className="detail-badge">✦ Receta Chefit · {selected.cat}</span>
+          </div>
+          <p className="detail-desc">{selected.description}</p>
+
+          <div className="sec-label">Aporte nutricional</div>
+          <div className="nutr-grid">
+            <div className="nutr-card"><div className="nutr-val">{selected.protein}</div><div className="nutr-label">Proteína</div></div>
+            <div className="nutr-card"><div className="nutr-val">{selected.carbs}</div><div className="nutr-label">Carbos</div></div>
+            <div className="nutr-card"><div className="nutr-val">{selected.fat}</div><div className="nutr-label">Grasas</div></div>
+            <div className="nutr-card"><div className="nutr-val">{selected.calories}</div><div className="nutr-label">kcal</div></div>
+          </div>
+
+          <div className="section-head">Beneficios por ingrediente</div>
+          <div style={{marginBottom:20}}>
+            {(selected.benefits||[]).map((b,i)=>(
+              <div key={i} className="ingr-benefit">
+                <div className="ingr-emoji">{b.emoji||getIngrEmoji(b.ingredient)}</div>
+                <div>
+                  <div className="ingr-name">{b.ingredient}</div>
+                  <div className="ingr-text">{b.benefit}</div>
+                  {b.tag&&<span className="ingr-tag" style={{background:b.tagColor,color:b.tagText}}>{b.tag}</span>}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="section-head">Preparación paso a paso</div>
+          <ol className="steps-list" style={{marginBottom:selected.tip?16:20}}>
+            {(selected.steps||[]).map((s,i)=><li key={i}>{s}</li>)}
+          </ol>
+
+          {selected.tip&&(
+            <div className="tip-card">
+              <div className="tip-icon">💡</div>
+              <div>
+                <div className="tip-title">Tip de chef</div>
+                <div className="tip-text">{selected.tip}</div>
+              </div>
+            </div>
+          )}
+        </>}
+      </div>
+
+      <div className="footer">
+        <div className="footer-logo">chef<span>it</span></div>
+        <div className="footer-sub">Cociná más inteligente con lo que tenés</div>
+      </div>
+    </div>
+  );
+}
+
+function Root(){
+  const[mode,setMode]=useState('user');
+  const[adminLogged,setAdminLogged]=useState(false);
+  const[recipes,setRecipes]=useState(loadRecipes);
+
+  useEffect(()=>{
+    if(window.location.hash==='#admin')setMode('admin');
+    setTimeout(()=>{
+      const splash=document.getElementById('splash');
+      if(splash)splash.classList.add('hidden');
+    },2000);
+  },[]);
+
+  if(mode==='admin'){
+    if(!adminLogged)return<AdminLogin onLogin={()=>setAdminLogged(true)}/>;
+    return<AdminPanel recipes={recipes} setRecipes={setRecipes} onLogout={()=>{setAdminLogged(false);setMode('user');}}/>;
+  }
+  return<UserApp recipes={recipes}/>;
+}
+
 ReactDOM.createRoot(document.getElementById('root')).render(<Root/>);
 </script>
 </body>
